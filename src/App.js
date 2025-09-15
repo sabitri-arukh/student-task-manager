@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import ToggleTheme from "./components/ToggleTheme";
+import SearchBar from "./components/SearchBar";
+import CategoryFilter from "./components/CategoryFilter";
+import TaskForm from "./components/TaskForm";
+import TaskList from "./components/TaskList";
+import Footer from "./components/Footer";
+import { TasksProvider } from "./context/TasksContext";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <TasksProvider>
+      <Header />
+
+      <main className="container container-narrow my-4">
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h1 className="h3 m-0">Student Task Manager</h1>
+          <ToggleTheme />
+        </div>
+
+        <div className="row g-3 mb-3">
+          <div className="col-12 col-md-6">
+            <SearchBar />
+          </div>
+          <div className="col-12 col-md-6">
+            <CategoryFilter />
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <TaskForm />
+        </div>
+
+        <TaskList />
+      </main>
+
+      <Footer />
+    </TasksProvider>
   );
 }
-
-export default App;
